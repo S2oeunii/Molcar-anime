@@ -1,0 +1,406 @@
+/* General
+============================== */
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    overflow: hidden;
+}
+
+ul { list-style: none; }
+
+#wrap {
+    width: 100%;
+    height: 100vh;
+    background-color: #C9E7FF;
+    overflow: hidden;
+    transition: background-color 1.5s ease-out;
+}
+#wrap.dark {
+    background-color: #1E103D;
+}
+
+/* Mode Change
+============================== */
+.mode_change {
+    width: 8vw;
+    height: 7vh;
+    background-color: #9db8c2;
+    border-radius: 73.5px;
+    position: absolute;
+    top: 5vh;
+    right: 3vw;
+    display: flex;
+    align-items: center;
+    z-index: 11;
+    transition: all .3s ease-out;
+}
+.mode_change.active {
+    background-color: #af9ae6;
+}
+
+.modeBtn {
+    width: 3vw;
+    height: 3vw;
+    margin: .5vw;
+    background-color: #ffe084;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all .3s ease-out;
+}
+.modeBtn.active {
+    transform: translateX(3.9vw);
+    background-color: #d7ecf9;
+}
+
+.modeBtn:hover {
+	background-color: #ffc310;
+}
+.modeBtn.active:hover {
+	background-color: #b1e0fc;
+}
+
+/* Bg Section
+============================== */
+.bg_section {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.sun {
+    width: 26vw;
+    height: 26vw;
+    background-color: #FFD93B;
+    border-radius: 50%;
+    position: absolute;
+    top: -4.63vh;
+	left: 5.5vw;
+	filter: drop-shadow(0 0 70px #ffcc00);
+    transition: opacity .65s ease-out;
+}
+
+.moon {
+	opacity: 0;
+	width: 20vw;
+	height: 20vw;
+	background-color: #F0E68C;
+	border-radius: 50%;
+	position: absolute;
+	top: -4.63vh;
+	right: 3.65vw;
+	filter: drop-shadow(0 0 30px #ffcc00);
+	transition: opacity 1s ease-out;
+}
+
+.cloud {
+    width: 9.06vw;
+    height: 8.89vh;
+    background-image: url("img/cloud.svg");
+    background-size: contain; /* 이미지 비율 유지(안 잘리도록) */
+    background-repeat: no-repeat;
+    position: absolute;
+    --anim: none; /* 기본값 */
+    animation: var(--anim) 2.3s infinite alternate;
+    transition: opacity 1.5s ease-out;
+}
+.cloud1 {
+    top: 25.93vh;
+    left: -2.60vw;
+    --anim: cloud1;
+}
+.cloud2 {
+    top: 37.41vh;
+    left: 20.42vw;
+    --anim: cloud2;
+}
+.cloud3 {
+    top: 15vh;
+    left: 38vw;
+    --anim: cloud3;
+}
+.cloud4 {
+    top: 35vh;
+    right: 20vw;
+    --anim: cloud4;
+}
+.cloud5 {
+    top: 28vh;
+    right: -2.60vw;
+    --anim: cloud5;
+}
+
+.shooting_stars {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    pointer-events: none; /* 별똥별이 클릭 방해하지 않도록 */
+}
+
+.star {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 15.3vw; /* 별똥별 꼬리 길이 */
+    height: .38vh;
+    /* 앞은 흰색, 뒤는 투명한 그라데이션 꼬리 */
+    background: linear-gradient(-45deg,rgba(0, 0, 255, 0), #fff47c);
+    filter: drop-shadow(0 0 6px white);
+    opacity: 0;
+    transform: rotate(-45deg); /* 사선 방향 고정 */
+    animation: shooting 3.5s infinite ease-in;
+}
+/* 위치와 딜레이 랜덤화 */
+.star1 { top: 5vh; left: 80vw; animation-delay: 0s; }
+.star2 { top: 0; left: 10vw; animation-delay: 2.5s; }
+.star3 { top: -2vh; left: 65vw; animation-delay: 4.3s; }
+.star4 { top: 3vh; left: 111vw; animation-delay: 1s;}
+
+.ground {
+    width: 100%;
+    height: 20.46vh;
+    background-image: url("img/ground.svg");
+    background-size: cover;
+    background-repeat: repeat-x; /* 가로 반복 */
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    transition: opacity 1.5s ease-out;
+}
+
+#wrap.dark .sun {
+    opacity: 0;
+}
+#wrap:not(.dark) .sun {
+    animation: 
+        slideUp 2s ease-out forwards,
+		burning 3s infinite alternate;
+}
+
+#wrap.dark .moon {
+	opacity: 1;
+	animation: moon 2s ease-out forwards;
+}
+
+#wrap.dark .cloud,
+#wrap.dark .ground {
+    opacity: .75;
+}
+
+#wrap.dark .shooting_stars {
+    display: block;
+}
+
+@keyframes slideUp {
+	0% { top: 10.63vh; left: -3.65vw; }
+	100% { top: -4.63vh; left: 5.5vw; }
+}
+
+@keyframes burning {       
+    0% {
+        background-color: #FFD93B;
+        filter: drop-shadow(0 0 70px #ffcc00);
+
+    }
+    50% {
+        background-color: #ffaa00; 
+        filter: drop-shadow(0 0 70px #fc9f15);
+    }
+    100% {
+        background-color: #FFD93B;
+        filter: drop-shadow(0 0 70px #ffcc00);
+    }
+}
+
+@keyframes moon {
+	0% { right: -10vw; top: 10.52vh; }
+	100% { right: 3.65vw; top: -4.63vh;}
+}
+
+@keyframes cloud1 {
+    0% { transform: scale(1.5) translateY(0); }
+    100% { transform: scale(1.5) translateY(-1.64vh); }
+}
+@keyframes cloud2 {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(.3vh); }
+}
+@keyframes cloud3 {
+    0% { transform: scale(1.2) translateY(0); }
+    100% { transform: scale(1.2) translateY(-1.17vh); }
+}
+@keyframes cloud4 {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(0.96vh); }
+}
+@keyframes cloud5 {
+    0% { transform: scale(1.35) translateY(0); }
+    100% { transform: scale(1.35) translateY(-0.98vh); }
+}
+
+@keyframes shooting {
+    0% {
+        transform: rotate(-45deg) translateX(0) scaleX(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+        transform: rotate(-45deg) translateX(-10vw) scaleX(1);
+    }
+    100% {
+        /* 사선으로 30vw만큼 쭉 미끄러짐 */
+        transform: rotate(-45deg) translateX(-100vw) scaleX(1.8);
+        opacity: 0;
+    }
+}
+
+/* Contents
+============================== */
+.contents {
+    width: 100%;
+    height: 100%;
+}
+
+.potato {
+    width: 10vw;
+    height: auto;
+    position: absolute;
+    bottom: 2.31vh;
+    left: -3vw;
+    z-index: 10;
+    animation: potato_action 10s infinite;
+}
+.potato img {
+    width: 100%;
+    height: auto;
+}
+
+.booster {
+    position: absolute;
+    top: 50%;
+    left: 0; 
+    transform: translateY(-50%);
+    z-index: -1; /* 모루카 이미지보다 뒤로 보냄 */
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+	animation: booster 10s infinite;
+}
+
+.booster div {
+    height: 1.7vh;
+    background: linear-gradient(to left, rgba(86, 122, 175, 0.8), transparent);
+    border-radius: 50px;
+    opacity: 1;
+    animation: boost_lines 0.5s infinite linear;
+}
+
+#wrap.dark .booster div {
+	background: linear-gradient(to left, rgba(255, 117, 54, 0.8), transparent);
+}
+
+.line1 { width: 4vw; animation-delay: 0s !important; }
+.line2 { width: 6vw; animation-delay: 0.1s !important; margin-left: -3vw; }
+.line3 { width: 3vw; animation-delay: 0.2s !important; }
+
+.box {
+    height: 5.2vh;
+    background-color: #B9956F;
+    border-radius: 20px;
+    position: absolute;
+}
+.box1 {
+    width: 12.3vw;
+    bottom: 13vh;
+    left: 20vw;
+}
+.box2 {
+    width: 14.4vw;
+    bottom: 22.5vh;
+    left: 33.8vw;
+}
+
+.carrot {
+    position: absolute;
+    bottom: 26.5vh;
+    left: 42.7vw;
+    animation:
+        blink .37s infinite alternate,
+        eaten 10s infinite;
+}
+.carrot img {
+    width: 5vw;
+    height: auto;
+	margin-bottom: 1vh;
+	animation: swing 1.5s infinite alternate;
+}
+
+@keyframes potato_action {
+    /* start */
+    0% { left: -15vw; bottom: 2.31vh; transform: scale(1); }
+    10% { left: 5vw; bottom: 2.31vh; transform: scale(1); }
+
+    /* box1 jump */
+    15% { left: 10vw;bottom: 35vh; transform: scale(1) rotate(-5deg); }
+    20% { left: 22vw; bottom: 15.7vh; transform: scale(1) rotate(0); }
+
+    /* box2 jump */
+    22% { left: 22.7vw; bottom: 15.7vh; }
+    26% { left: 26.5vw; bottom: 43vh; transform: rotate(-10deg); }
+    30% { left: 35vw; bottom: 24.3vh; transform: rotate(0); }
+
+    /* eat carrot */
+    35% { transform: scale(1) translateX(0); }
+    38% { transform: scale(1.2, 0.9) translateX(3px); }
+    41% { transform: scale(1.5) translateX(0); }
+    45% { transform: scale(1.5) translateX(0); }
+
+    /* jump to the ground */
+    48% { left: 37.8vw; bottom: 27.5vh; }
+    53% { left: 50vw; bottom: 40vh; }
+    58% { left: 61vw; bottom: 4.96vh; }
+
+    /* go outside */
+    100% { left: 120vw; bottom: 4.96vh; transform: scale(1.5); }
+}
+
+@keyframes booster {
+    0%, 50% { opacity: 0; }
+    56%, 100% { opacity: 1; }
+}
+
+@keyframes boost_lines {
+    0% {
+        transform: translateX(0) scaleX(1);
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(-5vw) scaleX(1.5);
+        opacity: 0;
+    }
+}
+
+@keyframes swing {
+    0% { transform: rotate(-24deg) translateY(0); }
+    100% { transform: rotate(12deg) translateY(.7vh); }
+}
+
+@keyframes blink {
+    0% { filter: drop-shadow(0 0 2px #fff049); }
+	50% { filter: none; }
+    100% { filter: drop-shadow(0 0 13px #fff049); }
+}
+
+@keyframes eaten {
+    0%, 29% { opacity: 1; transform: scale(1); }
+    31%, 100% { opacity: 0; transform: scale(0); } 
+}
